@@ -1,6 +1,7 @@
 <template>
   <div class="login-container">
     <div class="login-background">
+      <div class="background-overlay"></div>
       <div class="login-content">
         <div class="login-box">
           <div class="login-header">
@@ -39,8 +40,10 @@
                     <el-icon
                       class="password-toggle"
                       @click="showPassword = !showPassword"
+                      :title="showPassword ? '隐藏密码' : '显示密码'"
                     >
-                      <component :is="showPassword ? 'View' : 'Hide'" />
+                      <el-icon v-if="showPassword"><View /></el-icon>
+                      <el-icon v-else><Hide /></el-icon>
                     </el-icon>
                   </template>
                 </el-input>
@@ -157,22 +160,22 @@ const handleLogin = async () => {
 .login-background {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, rgba(144, 238, 144, 0.3) 0%, rgba(119, 221, 119, 0.4) 50%, rgba(102, 204, 102, 0.3) 100%);
   position: relative;
   overflow: hidden;
+  background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=football%20stadium%20background%20with%20green%20grass%20pitch%20and%20white%20lines%20professional%20soccer%20field%20wide%20angle%20view%20sports%20arena&image_size=landscape_16_9');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.login-background::before {
-  content: '';
+.background-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: 
-    radial-gradient(circle at 20% 80%, rgba(144, 238, 144, 0.2) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(119, 221, 119, 0.2) 0%, transparent 50%);
-  pointer-events: none;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 50, 0, 0.4) 100%);
+  z-index: 0;
 }
 
 .login-content {
@@ -192,15 +195,15 @@ const handleLogin = async () => {
   padding: 50px 60px;
   background: rgba(255, 255, 255, 0.95);
   border-radius: 12px;
-  box-shadow: 0 25px 50px -12px rgba(0, 128, 0, 0.25);
-  border: 1px solid rgba(144, 238, 144, 0.3);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .login-header {
   text-align: center;
   margin-bottom: 40px;
   padding-bottom: 30px;
-  border-bottom: 2px solid rgba(144, 238, 144, 0.3);
+  border-bottom: 2px solid #e5e7eb;
 }
 
 .logo-section {
@@ -225,7 +228,7 @@ const handleLogin = async () => {
 .main-title {
   font-size: 28px;
   font-weight: 700;
-  color: #166534;
+  color: #1f2937;
   margin: 0;
   letter-spacing: 2px;
 }
@@ -249,9 +252,9 @@ const handleLogin = async () => {
 
 :deep(.el-input__wrapper) {
   padding: 0 15px;
-  box-shadow: 0 0 0 1px #86efac;
+  box-shadow: 0 0 0 1px #d1d5db;
   border-radius: 8px;
-  background-color: #f0fdf4;
+  background-color: #f9fafb;
   transition: all 0.3s ease;
 }
 
@@ -269,6 +272,7 @@ const handleLogin = async () => {
   cursor: pointer;
   color: #9ca3af;
   transition: color 0.3s ease;
+  font-size: 18px;
 }
 
 .password-toggle:hover {
@@ -306,7 +310,7 @@ const handleLogin = async () => {
   text-align: center;
   margin-top: 40px;
   padding-top: 20px;
-  border-top: 1px solid rgba(144, 238, 144, 0.3);
+  border-top: 1px solid #e5e7eb;
 }
 
 .login-footer p {
